@@ -1,0 +1,225 @@
+<!DOCTYPE html>
+<html lang="zh-TW">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
+  <title>星旅驛站｜2026自然而然學思達年會</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Roboto:wght@300;400;500;700&family=Noto+Serif+TC:wght@600;700&display=swap" rel="stylesheet">
+  <style>
+    :root {
+      --bg-card: #FAF8F5;
+      --text-main: #2B2D42;
+      --text-muted: #6C757D;
+      --amber-glow: #E09F3E;
+      --amber-dark: #B5651D;
+      --accent-red: #7F0019;
+      --forest-green: #2D6A4F;
+      --border-soft: #E5E0D8;
+    }
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+    body {
+      font-family: 'Roboto', 'Noto Sans TC', sans-serif;
+      background: radial-gradient(circle at 50% 0%, #1C2541 0%, #0B132B 75%);
+      color: var(--text-main);
+      min-height: 100vh;
+      padding: 20px 16px 48px;
+    }
+    .container { max-width: 500px; margin: 0 auto; }
+    .hero-header { text-align: center; color: #FFF; padding: 20px 10px 26px; }
+    .sub-badge { display: inline-block; font-size: 12px; letter-spacing: 2px; color: #F3C677; border: 1px solid rgba(243, 198, 119, 0.4); padding: 4px 14px; border-radius: 99px; margin-bottom: 12px; background: rgba(255, 255, 255, 0.05); }
+    .hero-title { font-family: 'Noto Serif TC', serif; font-size: 36px; letter-spacing: 6px; font-weight: 700; margin-bottom: 10px; }
+    .hero-quote { font-size: 13px; color: rgba(255, 255, 255, 0.85); line-height: 1.7; }
+    .card { background: var(--bg-card); border-radius: 16px; padding: 28px 24px; box-shadow: 0 12px 32px rgba(0, 0, 0, 0.35); margin-bottom: 20px; }
+    .card-title { font-family: 'Noto Serif TC', serif; font-size: 20px; color: var(--text-main); margin-bottom: 6px; }
+    .card-desc { font-size: 13.5px; color: var(--text-muted); margin-bottom: 22px; line-height: 1.6; }
+    .form-group { margin-bottom: 18px; }
+    .form-label { display: block; font-size: 14px; font-weight: 500; margin-bottom: 8px; }
+    .form-input { width: 100%; padding: 13px 16px; font-size: 16px; font-family: 'Roboto', sans-serif; border: 1.5px solid var(--border-soft); border-radius: 10px; background: #FFF; }
+    .form-input:focus { outline: none; border-color: var(--amber-glow); }
+    .btn-submit { width: 100%; padding: 14px; font-size: 16px; font-weight: 500; font-family: 'Roboto', sans-serif; color: #FFF; background: linear-gradient(135deg, #D9822B 0%, #B55419 100%); border: none; border-radius: 10px; cursor: pointer; margin-top: 6px; }
+    .alert-error { display: none; background: #FFF5F5; border-left: 4px solid var(--accent-red); color: var(--accent-red); padding: 12px 14px; border-radius: 6px; font-size: 13.5px; margin-bottom: 18px; }
+    #resultSection { display: none; }
+    .status-banner { background: #EBF5EE; border: 1px solid #B7E4C7; color: var(--forest-green); padding: 14px 16px; border-radius: 12px; display: flex; align-items: center; justify-content: space-between; margin-bottom: 20px; }
+    .badge { background: var(--forest-green); color: #FFF; font-size: 12px; padding: 4px 10px; border-radius: 99px; }
+    .traveler-name { font-family: 'Noto Serif TC', serif; font-size: 24px; font-weight: 700; }
+    .traveler-org { font-size: 14px; color: var(--text-muted); margin-top: 4px; }
+    .info-grid { display: grid; gap: 12px; margin-bottom: 22px; }
+    .info-box { background: #FFF; border: 1px solid var(--border-soft); border-radius: 10px; padding: 13px 15px; }
+    .info-label { font-size: 12px; color: var(--text-muted); margin-bottom: 4px; }
+    .info-value { font-size: 15px; font-weight: 500; }
+    .section-title { font-family: 'Noto Serif TC', serif; font-size: 17px; font-weight: 700; margin: 22px 0 12px; border-bottom: 2px solid var(--amber-glow); display: inline-block; }
+    .timeline { border-left: 2px solid #D8D2C7; margin-left: 8px; padding-left: 18px; }
+    .timeline-item { position: relative; margin-bottom: 18px; }
+    .timeline-item::before { content: ""; position: absolute; left: -24px; top: 5px; width: 10px; height: 10px; border-radius: 50%; background: var(--amber-glow); border: 2px solid var(--bg-card); }
+    .time-tag { font-size: 12.5px; font-weight: 700; color: var(--amber-dark); }
+    .event-name { font-size: 15px; font-weight: 500; margin-top: 2px; }
+    .event-sub { font-size: 13px; color: var(--text-muted); margin-top: 3px; line-height: 1.5; }
+    .workshop-list { margin-top: 8px; background: #FFF; border: 1px solid var(--border-soft); border-radius: 8px; padding: 10px 12px; }
+    .workshop-item { font-size: 13px; padding: 6px 0; border-bottom: 1px solid #F0ECE1; }
+    .rank-pill { background: #F4EFE6; color: var(--amber-dark); font-weight: 700; font-size: 11px; padding: 2px 7px; border-radius: 4px; margin-right: 6px; }
+    .btn-outline { width: 100%; padding: 12px; background: transparent; border: 1.5px solid var(--border-soft); color: var(--text-muted); border-radius: 10px; cursor: pointer; margin-top: 12px; font-family: 'Roboto', sans-serif; }
+    .footer { text-align: center; color: rgba(255, 255, 255, 0.55); font-size: 12px; margin-top: 24px; line-height: 1.7; }
+  </style>
+</head>
+<body>
+  <div class="container">
+    <div class="hero-header">
+      <div class="sub-badge">2026.12.06 宜蘭縣中華國中</div>
+      <h1 class="hero-title">星旅驛站</h1>
+      <p class="hero-quote">歡迎來到這間「問題咖啡館」<br>我們已經為每位教育旅人預留了一個座位</p>
+    </div>
+
+    <div id="loginSection" class="card">
+      <h2 class="card-title">✨ 旅人報到與行程查詢</h2>
+      <p class="card-desc">請輸入您報名時的姓名與手機號碼末 3 碼，系統將立即為您完成簽到。</p>
+      <div id="errorBox" class="alert-error"></div>
+      <form id="checkInForm" onsubmit="handleCheckIn(event)">
+        <div class="form-group">
+          <label class="form-label" for="userName">您的姓名</label>
+          <input type="text" id="userName" class="form-input" placeholder="例如：王小明" required>
+        </div>
+        <div class="form-group">
+          <label class="form-label" for="userPhone">手機號碼末 3 碼</label>
+          <input type="tel" id="userPhone" class="form-input" placeholder="例如：789" maxlength="3" pattern="[0-9]{3}" required>
+        </div>
+        <button type="submit" id="submitBtn" class="btn-submit">確認報到・領取今日行程</button>
+      </form>
+    </div>
+
+    <div id="resultSection" class="card">
+      <div class="status-banner">
+        <div>
+          <strong style="font-size: 15px;">🎉 歡迎光臨星旅驛站！</strong>
+          <div id="statusTime" style="font-size: 12px; opacity: 0.85; margin-top: 2px;"></div>
+        </div>
+        <span class="badge">已完成簽到</span>
+      </div>
+      <div style="border-bottom: 1.5px dashed var(--border-soft); padding-bottom: 16px; margin-bottom: 18px;">
+        <div class="traveler-name"><span id="resName"></span> 老師</div>
+        <div class="traveler-org" id="resOrg"></div>
+      </div>
+      <div class="info-grid">
+        <div class="info-box" id="seatBox" style="display: none;">
+          <div class="info-label">🪑 專屬座位／組別</div>
+          <div class="info-value" style="color:var(--amber-dark); font-weight:700;" id="resSeat"></div>
+        </div>
+        <div class="info-box">
+          <div class="info-label">🍱 驛站午餐餐盒</div>
+          <div class="info-value" style="color:var(--amber-dark); font-weight:700;" id="resLunch"></div>
+        </div>
+        <div class="info-box" id="kidsBox" style="display: none;">
+          <div class="info-label">🎈 親子兒童區與孩童餐點</div>
+          <div class="info-value" id="resKids"></div>
+        </div>
+      </div>
+      <div class="section-title">☕ 星旅驛站・今日饗宴菜單</div>
+      <div class="timeline">
+        <div class="timeline-item"><div class="time-tag">09:00 起</div><div class="event-name">旅人停靠報到 ＆ 講義交流</div></div>
+        <div class="timeline-item"><div class="time-tag">上午場</div><div class="event-name">專題演講 ＆ 新秀老師故事分享</div><div class="event-sub">・專題講者：誠致教育基金會 吳明柱執行長<br>・Main Course：六位新秀教師真實動人的課堂故事</div></div>
+        <div class="timeline-item"><div class="time-tag">中午時光</div><div class="event-name">驛站午餐與交流時光</div></div>
+        <div class="timeline-item">
+          <div class="time-tag">下午場｜教育主題特調</div>
+          <div class="event-name">您的專屬教育主題特調</div>
+          <div id="assignedWorkshops" class="event-sub" style="display: none;"></div>
+          <div id="rankedWorkshops" class="workshop-list"></div>
+        </div>
+        <div class="timeline-item" style="margin-bottom:0;"><div class="time-tag">15:30</div><div class="event-name">滿載能量・重返教育航途</div></div>
+      </div>
+      <button type="button" class="btn-outline" onclick="resetForm()">← 重新查詢 / 幫其他夥伴報到</button>
+    </div>
+    <div class="footer">2026自然而然學思達年會｜星旅驛站</div>
+  </div>
+
+  <script>
+    // 請替換為您部署後的 GAS 網頁應用程式網址（/exec 結尾）
+    const API_URL = 'https://script.google.com/macros/s/AKfycbxHuFefgNqkhoJDe_z0zwZ-NGRqhtmq-DArXIU72GMrfhuSNGxOwc0E6gPPE2z-VocD/exec';
+
+    async function handleCheckIn(e) {
+      e.preventDefault();
+      const name = document.getElementById('userName').value.trim();
+      const phone = document.getElementById('userPhone').value.trim();
+      const btn = document.getElementById('submitBtn');
+      const errorBox = document.getElementById('errorBox');
+
+      errorBox.style.display = 'none';
+      btn.disabled = true;
+      btn.textContent = '星空連線中...';
+
+      try {
+        const url = `${API_URL}?name=${encodeURIComponent(name)}&phone3=${encodeURIComponent(phone)}`;
+        const response = await fetch(url, { method: 'GET' });
+        const res = await response.json();
+
+        btn.disabled = false;
+        btn.textContent = '確認報到・領取今日行程';
+
+        if (!res.success) {
+          errorBox.textContent = res.message;
+          errorBox.style.display = 'block';
+          return;
+        }
+        renderResult(res);
+      } catch (err) {
+        btn.disabled = false;
+        btn.textContent = '確認報到・領取今日行程';
+        errorBox.textContent = '連線發生問題，請確認網路或稍後再試。';
+        errorBox.style.display = 'block';
+      }
+    }
+
+    function renderResult(data) {
+      document.getElementById('loginSection').style.display = 'none';
+      document.getElementById('resultSection').style.display = 'block';
+      document.getElementById('statusTime').textContent = '簽到時間：' + data.checkInTime;
+      document.getElementById('resName').textContent = data.name;
+      document.getElementById('resOrg').textContent = (data.county ? data.county + '｜' : '') + data.org;
+
+      const seatBox = document.getElementById('seatBox');
+      if (data.assignedSeat) {
+        seatBox.style.display = 'block';
+        document.getElementById('resSeat').textContent = data.assignedSeat;
+      } else {
+        seatBox.style.display = 'none';
+      }
+
+      document.getElementById('resLunch').textContent = data.lunch || '未填寫';
+
+      const kidsBox = document.getElementById('kidsBox');
+      if (data.kidsList && data.kidsList.length > 0) {
+        kidsBox.style.display = 'block';
+        document.getElementById('resKids').innerHTML = data.kidsList.map(function(k, i) {
+          return '<div>・孩童 ' + (i + 1) + '：<strong>' + k.name + '</strong>（' + (k.age || '') + '）｜餐點：' + (k.lunch || '無') + '</div>';
+        }).join('');
+      } else {
+        kidsBox.style.display = 'none';
+      }
+
+      const assignedDiv = document.getElementById('assignedWorkshops');
+      const rankedDiv = document.getElementById('rankedWorkshops');
+      if (data.assignedSession1 || data.assignedSession2) {
+        assignedDiv.style.display = 'block';
+        rankedDiv.style.display = 'none';
+        assignedDiv.innerHTML = '<div style="background:#FFF; border:1.5px solid #E09F3E; border-radius:8px; padding:10px; margin-top:6px;">' +
+          (data.assignedSession1 ? '<div style="margin-bottom:4px;">🍹 <strong>特調第一場：</strong>' + data.assignedSession1 + '</div>' : '') +
+          (data.assignedSession2 ? '<div>🍹 <strong>特調第二場：</strong>' + data.assignedSession2 + '</div>' : '') + '</div>';
+      } else {
+        assignedDiv.style.display = 'none';
+        rankedDiv.style.display = 'block';
+        rankedDiv.innerHTML = '<div style="font-size:12px; color:#6C757D; margin-bottom:6px;">您填寫的特調志願序：</div>' +
+          data.workshops.map(function(w) {
+            return w.rank ? '<div class="workshop-item"><span class="rank-pill">' + w.rank + '</span><strong>' + w.speaker + '</strong>｜' + w.title + '</div>' : '';
+          }).join('');
+      }
+      window.scrollTo({ top: 0, behavior: 'smooth' });
+    }
+
+    function resetForm() {
+      document.getElementById('checkInForm').reset();
+      document.getElementById('resultSection').style.display = 'none';
+      document.getElementById('loginSection').style.display = 'block';
+    }
+  </script>
+</body>
+</html>
