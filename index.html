@@ -50,8 +50,9 @@
     .info-label { font-size: 12px; color: var(--text-muted); margin-bottom: 4px; }
     .info-value { font-size: 15px; font-weight: 500; }
     .stage-card { background: #FFF; border: 1.5px solid #E09F3E; border-radius: 10px; padding: 12px 14px; margin-top: 8px; }
-    .stage-row { padding: 6px 0; border-bottom: 1px dashed #ECE6DC; font-size: 14px; line-height: 1.5; }
+    .stage-row { padding: 7px 0; border-bottom: 1px dashed #ECE6DC; font-size: 14px; line-height: 1.5; }
     .stage-row:last-child { border-bottom: none; padding-bottom: 0; }
+    .stage-row:first-child { padding-top: 0; }
     .stage-tag { display: inline-block; background: #FFF3D6; color: var(--amber-dark); font-weight: 700; font-size: 12px; padding: 2px 8px; border-radius: 6px; margin-right: 6px; }
     .section-title { font-family: 'Noto Serif TC', serif; font-size: 17px; font-weight: 700; margin: 22px 0 12px; border-bottom: 2px solid var(--amber-glow); display: inline-block; }
     .timeline { border-left: 2px solid #D8D2C7; margin-left: 8px; padding-left: 18px; }
@@ -60,9 +61,6 @@
     .time-tag { font-size: 12.5px; font-weight: 700; color: var(--amber-dark); }
     .event-name { font-size: 15px; font-weight: 500; margin-top: 2px; }
     .event-sub { font-size: 13px; color: var(--text-muted); margin-top: 3px; line-height: 1.5; }
-    .workshop-list { margin-top: 8px; background: #FFF; border: 1px solid var(--border-soft); border-radius: 8px; padding: 10px 12px; }
-    .workshop-item { font-size: 13px; padding: 6px 0; border-bottom: 1px solid #F0ECE1; }
-    .rank-pill { background: #F4EFE6; color: var(--amber-dark); font-weight: 700; font-size: 11px; padding: 2px 7px; border-radius: 4px; margin-right: 6px; }
     .btn-outline { width: 100%; padding: 12px; background: transparent; border: 1.5px solid var(--border-soft); color: var(--text-muted); border-radius: 10px; cursor: pointer; margin-top: 12px; font-family: 'Roboto', sans-serif; }
     .footer { text-align: center; color: rgba(255, 255, 255, 0.55); font-size: 12px; margin-top: 24px; line-height: 1.7; }
   </style>
@@ -104,45 +102,57 @@
         <div class="traveler-name"><span id="resName"></span> 老師</div>
         <div class="traveler-org" id="resOrg"></div>
       </div>
+
+      <!-- 優先顯示午餐與親子資訊（圖一上半部） -->
       <div class="info-grid">
         <div class="info-box">
-          <div class="info-label">🪑 您的兩階段特調桌次</div>
-          <div id="stageSummaryBox" class="stage-card"></div>
+          <div class="info-label">🍱 驛站午餐餐盒</div>
+          <div class="info-value" style="color:var(--amber-dark); font-weight:700;" id="resLunch"></div>
         </div>
         <div class="info-box" id="seatBox" style="display: none;">
           <div class="info-label">📍 專屬座位／備註</div>
           <div class="info-value" style="color:var(--amber-dark); font-weight:700;" id="resSeat"></div>
-        </div>
-        <div class="info-box">
-          <div class="info-label">🍱 驛站午餐餐盒</div>
-          <div class="info-value" style="color:var(--amber-dark); font-weight:700;" id="resLunch"></div>
         </div>
         <div class="info-box" id="kidsBox" style="display: none;">
           <div class="info-label">🎈 親子兒童區與孩童餐點</div>
           <div class="info-value" id="resKids"></div>
         </div>
       </div>
+
+      <!-- 今日饗宴菜單時間軸：中午時光後接續圖二的兩階段特調桌次 -->
       <div class="section-title">☕ 星旅驛站・今日饗宴菜單</div>
       <div class="timeline">
-        <div class="timeline-item"><div class="time-tag">09:00 起</div><div class="event-name">旅人停靠報到 ＆ 講義交流</div></div>
-        <div class="timeline-item"><div class="time-tag">上午場</div><div class="event-name">專題演講 ＆ 新秀老師故事分享</div><div class="event-sub">・專題講者：誠致教育基金會 吳明柱執行長<br>・Main Course：六位新秀教師真實動人的課堂故事</div></div>
-        <div class="timeline-item"><div class="time-tag">中午時光</div><div class="event-name">驛站午餐與交流時光</div></div>
         <div class="timeline-item">
-          <div class="time-tag">下午場｜教育主題特調（兩階段六桌同步）</div>
-          <div class="event-name">您的專屬教育主題特調</div>
-          <div id="assignedWorkshops" class="event-sub" style="display: none;"></div>
-          <div id="rankedWorkshops" class="workshop-list"></div>
+          <div class="time-tag">09:00 起</div>
+          <div class="event-name">旅人停靠報到 ＆ 講義交流</div>
         </div>
-        <div class="timeline-item" style="margin-bottom:0;"><div class="time-tag">15:30</div><div class="event-name">滿載能量・重返教育航途</div></div>
+        <div class="timeline-item">
+          <div class="time-tag">上午場</div>
+          <div class="event-name">專題演講 ＆ 新秀老師故事分享</div>
+          <div class="event-sub">・專題講者：誠致教育基金會 吳明柱執行長<br>・Main Course：六位新秀教師真實動人的課堂故事</div>
+        </div>
+        <div class="timeline-item">
+          <div class="time-tag">中午時光</div>
+          <div class="event-name">驛站午餐與交流時光</div>
+        </div>
+        <div class="timeline-item">
+          <div class="time-tag">下午場｜教育主題特調</div>
+          <div class="event-name">🪑 您的兩階段特調桌次</div>
+          <div id="stageSummaryBox" class="stage-card"></div>
+        </div>
+        <div class="timeline-item" style="margin-bottom:0;">
+          <div class="time-tag">15:30</div>
+          <div class="event-name">滿載能量・重返教育航途</div>
+        </div>
       </div>
+
       <button type="button" class="btn-outline" onclick="resetForm()">← 重新查詢 / 幫其他夥伴報到</button>
     </div>
     <div class="footer">2026自然而然學思達年會｜星旅驛站</div>
   </div>
 
   <script>
-    // 請替換為您部署後的 GAS 網頁應用程式網址（/exec 結尾）
-    const API_URL = 'https://script.google.com/macros/s/AKfycbxHuFefgNqkhoJDe_z0zwZ-NGRqhtmq-DArXIU72GMrfhuSNGxOwc0E6gPPE2z-VocD/exec';
+    const API_URL = 'https://script.google.com/macros/s/AKfycbxox5GkFhqJ_Ts3KwM03jGgAavLFvHJCvRQRpnc-WLD55D4gyEA037bREeXtc75KXYE9A/exec';
 
     async function handleCheckIn(e) {
       e.preventDefault();
@@ -184,14 +194,7 @@
       document.getElementById('resName').textContent = data.name;
       document.getElementById('resOrg').textContent = (data.county ? data.county + '｜' : '') + data.org;
 
-      const stageSummaryBox = document.getElementById('stageSummaryBox');
-      if (data.assignedSession1 || data.assignedSession2) {
-        stageSummaryBox.innerHTML =
-          '<div class="stage-row"><span class="stage-tag">第 1 階段</span><strong style="color:#B5651D;">' + (data.assignedSession1 || '尚未分配') + '</strong></div>' +
-          '<div class="stage-row"><span class="stage-tag">第 2 階段</span><strong style="color:#B5651D;">' + (data.assignedSession2 || '尚未分配') + '</strong></div>';
-      } else {
-        stageSummaryBox.innerHTML = '<div class="stage-row" style="color:#6C757D;">尚未列入兩階段分組表（可參考下方報名志願序）</div>';
-      }
+      document.getElementById('resLunch').textContent = data.lunch || '未填寫';
 
       const seatBox = document.getElementById('seatBox');
       if (data.assignedSeat) {
@@ -200,8 +203,6 @@
       } else {
         seatBox.style.display = 'none';
       }
-
-      document.getElementById('resLunch').textContent = data.lunch || '未填寫';
 
       const kidsBox = document.getElementById('kidsBox');
       if (data.kidsList && data.kidsList.length > 0) {
@@ -213,22 +214,15 @@
         kidsBox.style.display = 'none';
       }
 
-      const assignedDiv = document.getElementById('assignedWorkshops');
-      const rankedDiv = document.getElementById('rankedWorkshops');
+      const stageSummaryBox = document.getElementById('stageSummaryBox');
       if (data.assignedSession1 || data.assignedSession2) {
-        assignedDiv.style.display = 'block';
-        rankedDiv.style.display = 'none';
-        assignedDiv.innerHTML = '<div style="background:#FFF; border:1.5px solid #E09F3E; border-radius:8px; padding:10px; margin-top:6px;">' +
-          (data.assignedSession1 ? '<div style="margin-bottom:4px;">🍹 <strong>第 1 階段：</strong>' + data.assignedSession1 + '</div>' : '') +
-          (data.assignedSession2 ? '<div>🍹 <strong>第 2 階段：</strong>' + data.assignedSession2 + '</div>' : '') + '</div>';
+        stageSummaryBox.innerHTML =
+          '<div class="stage-row"><span class="stage-tag">第 1 階段</span><strong style="color:#B5651D;">' + (data.assignedSession1 || '尚未分配') + '</strong></div>' +
+          '<div class="stage-row"><span class="stage-tag">第 2 階段</span><strong style="color:#B5651D;">' + (data.assignedSession2 || '尚未分配') + '</strong></div>';
       } else {
-        assignedDiv.style.display = 'none';
-        rankedDiv.style.display = 'block';
-        rankedDiv.innerHTML = '<div style="font-size:12px; color:#6C757D; margin-bottom:6px;">您填寫的特調志願序：</div>' +
-          data.workshops.map(function(w) {
-            return w.rank ? '<div class="workshop-item"><span class="rank-pill">' + w.rank + '</span><strong>' + w.speaker + '</strong>｜' + w.title + '</div>' : '';
-          }).join('');
+        stageSummaryBox.innerHTML = '<div class="stage-row" style="color:#6C757D;">尚未列入兩階段分組表，請洽現場服務台確認桌次</div>';
       }
+
       window.scrollTo({ top: 0, behavior: 'smooth' });
     }
 
