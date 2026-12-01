@@ -49,6 +49,10 @@
     .info-box { background: #FFF; border: 1px solid var(--border-soft); border-radius: 10px; padding: 13px 15px; }
     .info-label { font-size: 12px; color: var(--text-muted); margin-bottom: 4px; }
     .info-value { font-size: 15px; font-weight: 500; }
+    .stage-card { background: #FFF; border: 1.5px solid #E09F3E; border-radius: 10px; padding: 12px 14px; margin-top: 8px; }
+    .stage-row { padding: 6px 0; border-bottom: 1px dashed #ECE6DC; font-size: 14px; line-height: 1.5; }
+    .stage-row:last-child { border-bottom: none; padding-bottom: 0; }
+    .stage-tag { display: inline-block; background: #FFF3D6; color: var(--amber-dark); font-weight: 700; font-size: 12px; padding: 2px 8px; border-radius: 6px; margin-right: 6px; }
     .section-title { font-family: 'Noto Serif TC', serif; font-size: 17px; font-weight: 700; margin: 22px 0 12px; border-bottom: 2px solid var(--amber-glow); display: inline-block; }
     .timeline { border-left: 2px solid #D8D2C7; margin-left: 8px; padding-left: 18px; }
     .timeline-item { position: relative; margin-bottom: 18px; }
@@ -73,7 +77,7 @@
 
     <div id="loginSection" class="card">
       <h2 class="card-title">✨ 旅人報到與行程查詢</h2>
-      <p class="card-desc">請輸入您報名時的姓名與手機號碼末 3 碼，系統將立即為您完成簽到。</p>
+      <p class="card-desc">請輸入您報名時的姓名與手機號碼末 3 碼，系統將立即為您完成簽到並顯示您的兩階段特調桌次。</p>
       <div id="errorBox" class="alert-error"></div>
       <form id="checkInForm" onsubmit="handleCheckIn(event)">
         <div class="form-group">
@@ -101,8 +105,12 @@
         <div class="traveler-org" id="resOrg"></div>
       </div>
       <div class="info-grid">
+        <div class="info-box">
+          <div class="info-label">🪑 您的兩階段特調桌次</div>
+          <div id="stageSummaryBox" class="stage-card"></div>
+        </div>
         <div class="info-box" id="seatBox" style="display: none;">
-          <div class="info-label">🪑 專屬座位／組別</div>
+          <div class="info-label">📍 專屬座位／備註</div>
           <div class="info-value" style="color:var(--amber-dark); font-weight:700;" id="resSeat"></div>
         </div>
         <div class="info-box">
@@ -120,7 +128,7 @@
         <div class="timeline-item"><div class="time-tag">上午場</div><div class="event-name">專題演講 ＆ 新秀老師故事分享</div><div class="event-sub">・專題講者：誠致教育基金會 吳明柱執行長<br>・Main Course：六位新秀教師真實動人的課堂故事</div></div>
         <div class="timeline-item"><div class="time-tag">中午時光</div><div class="event-name">驛站午餐與交流時光</div></div>
         <div class="timeline-item">
-          <div class="time-tag">下午場｜教育主題特調</div>
+          <div class="time-tag">下午場｜教育主題特調（兩階段六桌同步）</div>
           <div class="event-name">您的專屬教育主題特調</div>
           <div id="assignedWorkshops" class="event-sub" style="display: none;"></div>
           <div id="rankedWorkshops" class="workshop-list"></div>
@@ -176,6 +184,15 @@
       document.getElementById('resName').textContent = data.name;
       document.getElementById('resOrg').textContent = (data.county ? data.county + '｜' : '') + data.org;
 
+      const stageSummaryBox = document.getElementById('stageSummaryBox');
+      if (data.assignedSession1 || data.assignedSession2) {
+        stageSummaryBox.innerHTML =
+          '<div class="stage-row"><span class="stage-tag">第 1 階段</span><strong style="color:#B5651D;">' + (data.assignedSession1 || '尚未分配') + '</strong></div>' +
+          '<div class="stage-row"><span class="stage-tag">第 2 階段</span><strong style="color:#B5651D;">' + (data.assignedSession2 || '尚未分配') + '</strong></div>';
+      } else {
+        stageSummaryBox.innerHTML = '<div class="stage-row" style="color:#6C757D;">尚未列入兩階段分組表（可參考下方報名志願序）</div>';
+      }
+
       const seatBox = document.getElementById('seatBox');
       if (data.assignedSeat) {
         seatBox.style.display = 'block';
@@ -202,8 +219,8 @@
         assignedDiv.style.display = 'block';
         rankedDiv.style.display = 'none';
         assignedDiv.innerHTML = '<div style="background:#FFF; border:1.5px solid #E09F3E; border-radius:8px; padding:10px; margin-top:6px;">' +
-          (data.assignedSession1 ? '<div style="margin-bottom:4px;">🍹 <strong>特調第一場：</strong>' + data.assignedSession1 + '</div>' : '') +
-          (data.assignedSession2 ? '<div>🍹 <strong>特調第二場：</strong>' + data.assignedSession2 + '</div>' : '') + '</div>';
+          (data.assignedSession1 ? '<div style="margin-bottom:4px;">🍹 <strong>第 1 階段：</strong>' + data.assignedSession1 + '</div>' : '') +
+          (data.assignedSession2 ? '<div>🍹 <strong>第 2 階段：</strong>' + data.assignedSession2 + '</div>' : '') + '</div>';
       } else {
         assignedDiv.style.display = 'none';
         rankedDiv.style.display = 'block';
